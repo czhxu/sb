@@ -3411,14 +3411,14 @@ function cageState(d,t){
  const s=d.segments[lo],a=cageArc(s.r,s.v,s.w,u-s.t);
  return {...a,t:u,reg:s.reg,center:s.w?plus(s.r,[s.v[1]/s.w,-s.v[0]/s.w]):null};
 }
-function cagePrepare(p){
+function cagePrepare(p,seed=null){
  const R1=p.inner,R2=R1+p.thick,w=p.q*p.B/p.m,a0=rad(p.angle);
  const sign=Math.sign(w)||Math.sign(p.q)||1;
  const critical=cageCritical(R1,R2,p.angle,sign,p.m,p.q,p.v);
  const rho=w?p.v/Math.abs(w):Infinity;
  const ratio=rho/critical.radius;
  const verdict=!w||ratio>1+1e-10?'逃逸':ratio<1-1e-10?'约束':'临界相切';
- let r=[R1,0],v=[p.v*Math.cos(a0),p.v*Math.sin(a0)],reg=1,t=0;
+ let r=seed?[...seed.r]:[R1,0],v=seed?[...seed.v]:[p.v*Math.cos(a0),p.v*Math.sin(a0)],reg=seed?seed.reg:1,t=0;
  const horizon=9*R2/p.v*clamp(Number(p.cageHorizon)||1,1,20),segments=[],events=[];
  let escaped=false,tangent=null;
  for(let i=0;i<2000&&t<horizon;i++){
@@ -3455,7 +3455,7 @@ function cagePrepare(p){
   if(next===reg)break;
   reg=next;
  }
- const d={segments,events,tangent,dur:t,R1,R2,w,rho,critical:critical.radius,criticalB:critical.field,verdict,escaped,limited:segments.length===2000&&t<horizon&&!escaped};
+ const d={segments,events,tangent,dur:t,R1,R2,w,rho,critical:critical.radius,criticalB:critical.field,verdict,escaped,endState:{r,v,reg},limited:segments.length===2000&&t<horizon&&!escaped};
  const arr=[];
  for(const s of segments){
   const span=s.end-s.t;
@@ -3518,7 +3518,7 @@ lab({id:'cage',cat:'电磁学',title:'环带磁笼与临界半径',desc:'任意�
  formula:'ρ = mv / |qB|，s = sign(qB)\n|OC|² = R₁² + ρ² + 2sR₁ρ sin α\n外边界相切：|OC| + ρ = R₂\nρ临 = (R₂² − R₁²) / [2(R₂ + sR₁ sin α)]\n|B临| = mv / (|q|ρ临)',
  explain:'α 从外向径向逆时针为正。粒子由内边界向环带射入。先求瞬时轨道圆心 C，再比较圆弧最远点与外边界；小于临界磁场大小会逃逸。',
  challenge:'保持入射角大小，改变角度正负或磁场方向。比较临界磁场是否仍与径向入射相同。',
- limits:'平面理想阶跃磁场、粒子从内边界向外发射，|α|<90°、非相对论。临界相对比较容差 10⁻¹⁰，外切按留在环带的一侧处理；速度不受边界冲量。观察窗口上限为 200 段解析轨迹。'
+ limits:'平面理想阶跃磁场、粒子从内边界向外发射，|α|<90°、非相对论。临界相对比较容差 10⁻¹⁰，外切按留在环带的一侧处理；速度不受边界冲量。约束轨迹连续解析演算，逃逸后停止；观察时长控制每次计算批次。'
 });
 lab({id:'tauto',cat:'力学',title:'等时摆 · 惠更斯摆线',desc:'不同振幅的小球，为什么可以同时到达最低点？',thumb:'tauto',badge:'解析解 · 等时性',
 params:[range('L','等效摆长 L',.3,3,.1,1,'m'),range('g','重力加速度',1.6,20,.1,9.8,'m/s²'),range('amp','最大弧长振幅比例',.25,.95,.05,.85,''),range('n','同时释放小球',2,4,1,3,'个')],
@@ -6094,8 +6094,12 @@ function frame(now){
   const elapsed=Math.min(.15,(now-(last||now))/1000);
   last=now;
   if(labNow && !labNow.embed && playing){
-    const chosen=Number($("labPlayback").value);const factor=chosen>0?duration/chosen:duration<4?duration/6:duration>25?duration/14:1;
-    if(time>=duration){
+    const chosen=Number($("labPlayback").value);const base=labNow.id==='cage'?(data.playbackBase||duration):duration;const factor=chosen>0?base/chosen:base<4?base/6:base>25?base/14:1;
+    if(time>=duration&&labNow.id==='cage'&&!data.escaped){
+      const next=cagePrepare(p,data.endState);
+      if(next.dur>0&&next.segments.length){const offset=duration;next.playbackBase=data.playbackBase||duration;next.compare=data.compare;next.tangent=data.tangent||next.tangent;next.segments=next.segments.map(a=>({...a,t:a.t+offset,end:a.end+offset}));next.arr=next.arr.map(a=>({...a,t:a.t+offset}));next.events=next.events.map(a=>({...a,t:a.t+offset}));next.segments=[...data.segments,...next.segments];next.arr=[...data.arr,...next.arr];next.events=[...data.events,...next.events];next.dur+=offset;data=next;duration=next.dur;$('status').textContent='连续演算 · 磁笼约束';}else stop();
+    }else if(time>=duration&&labNow.id==='cage'&&data.escaped){stop();$('status').textContent='粒子已逃逸';
+    }else if(time>=duration){
       endHold+=elapsed;
       if(endHold>.45){time=0;loops++;endHold=0;$('status').textContent='循环播放 · 第 '+(loops+1)+' 轮';}
     }else time=Math.min(duration,time+elapsed*Number($('rate').value)*factor);
