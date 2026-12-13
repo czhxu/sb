@@ -2344,8 +2344,49 @@ body.in-builder #topBuilderBtn {
   .topbar { padding:6px 7px !important; gap:4px !important; }
   .topbar-actions { gap:4px !important; }
 }
-</style>
-</head>
+</style><style id="physica-orbital">.hero-station{position:relative;overflow:hidden;border-radius:24px!important;background:radial-gradient(ellipse at 85% 0%,#49468a44,transparent 65%),linear-gradient(135deg,var(--bg-surface),var(--bg-canvas))!important;padding:clamp(18px,4vw,48px)!important;gap:clamp(16px,4vw,48px)!important}.hero-title{font-size:clamp(34px,5vw,68px)!important;line-height:1.12!important;letter-spacing:-.045em!important}.hero-title span{color:#75caff}.hero-right{min-width:0;border-radius:18px!important;overflow:hidden;box-shadow:0 20px 60px #0003}.hero-canvas-wrap{position:relative;isolation:isolate;background:#0b1429}#fluxArt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}#heroSimCanvas{position:relative;z-index:1;background:transparent!important}.entry-card-v2{border-radius:18px!important;transition:transform .2s,border-color .2s!important}.entry-card-v2:hover{transform:translateY(-3px);border-color:#75caff}.entry-card-icon{height:100px!important;width:100%!important;background:radial-gradient(ellipse,#5364c32b,transparent 75%)!important}.entry-card-icon canvas{width:100%;height:100%;display:block}.tool-nav{display:flex;gap:6px;align-items:center}.tool-nav button{background:transparent;border-color:transparent}@media(max-width:800px){.tool-nav{display:none}.hero-station{grid-template-columns:minmax(0,1fr)!important}.hero-sim-head,.hero-sim-controls{flex-wrap:wrap}.hero-right{width:100%}.entry-card-icon{height:76px!important}}@media(prefers-reduced-motion:reduce){.entry-card-v2{transition:none!important}}</style>
+<style id="orbital-refinement">
+/* Orbital II — cohesive, theme-aware scientific interface */
+:root:not([data-theme="light"]):not([data-theme="presentation"]){--bg-canvas:#090f1c;--bg-surface:#101a2b;--bg-panel:#131f33;--bg-elevated:#1b2b44;--bg-input:#0c1626;--bg-hover:#243650;--accent-primary:#80caff;--accent-primary-hover:#a9dcff;--accent-primary-dim:#80caff20;--border-focus:#80caff;--text-inverse:#081322}
+[data-theme="light"] .hero-title span{color:#245f9c}
+.hero-left{background:transparent!important;border:0!important;padding:clamp(0px,1.4vw,20px)!important;justify-content:center!important}
+.hero-station{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}
+.hero-right{border:1px solid #84b9f044!important}
+.hero-sim-head{flex-wrap:wrap}
+.hero-canvas-wrap{min-height:clamp(270px,32vw,430px)}
+.hero-sim-telemetry{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.topbar{background:var(--bg-surface);box-shadow:0 5px 24px #0001}
+.entry-card-v2{position:relative;padding:18px!important}
+.entry-card-icon{border-radius:12px;overflow:hidden;height:clamp(85px,12vw,150px)!important}
+.entry-btn-title{font-size:clamp(16px,2vw,22px)!important;letter-spacing:-.025em}
+.catalog-section{border-radius:20px!important}
+.hero-cta-row button{min-height:42px}
+.orbital-view-tools{position:absolute;right:12px;bottom:12px;display:flex;gap:5px;z-index:4}
+.orbital-view-tools button{background:#0c1626e8;color:#e6f4ff;border:1px solid #80caff55;min-height:32px}
+.hero-canvas-wrap:fullscreen{width:100%;height:100%;background:#0b1429}
+@media(max-width:900px){.hero-station{grid-template-columns:minmax(0,1fr)!important}.hero-left{gap:20px}.hero-canvas-wrap{min-height:300px}.tool-nav{display:none}}
+@media(max-width:480px){.hero-sim-telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-eyebrow{flex-wrap:wrap}.hero-station{padding:14px!important}.entry-card-v2{padding:12px!important}}
+</style><style id="orbital-workbench">
+/* Orbital III — workbench refinement, no solver changes */
+.panel,.cf-controls,.training-card{border-radius:14px;padding:14px;box-shadow:0 3px 14px #0000000b}
+.panel-head{padding-bottom:9px;border-bottom:1px solid var(--border-subtle);margin-bottom:12px}
+.panel-title{font-size:14px;letter-spacing:.015em}
+.viewport,.cf-viewport{border-radius:12px;border-color:var(--border-default);box-shadow:inset 0 0 0 1px #80caff12}
+.ide-toolbar{padding:10px 14px;gap:10px}
+.ide-toolbar-group{gap:6px}
+.ide-toolbar-group button,.ide-toolbar-group select,.view-tools button{min-height:30px;border-radius:7px}
+.ide-pane{padding:12px;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.ide-resizer:hover{background:var(--accent-primary)}
+.metric-item,.m,.metric{border-radius:9px;padding:9px;font-variant-numeric:tabular-nums}
+.scene-tag{color:#d7e6f7;background:#101a2be8;border-radius:6px}
+.builder-edit-tools{background:#101a2bea;color:#e5edf9;border-radius:9px}
+.builder-edit-tools button{min-height:30px}
+input[type=range]{min-height:24px;max-width:100%}
+input[type=number],select{font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-offset:3px}
+@media(pointer:coarse){.view-tools button,.ide-toolbar-group button,.hero-sim-controls button,.hero-sim-controls select{min-height:36px}.ide-resizer{touch-action:none}}
+@media(max-width:600px){.panel,.cf-controls,.training-card{padding:10px}.metrics-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.ide-toolbar{padding:8px}.cf-controls{max-height:none}}
+</style></head>
 <body>
 
 <header class="topbar">
@@ -2362,7 +2403,7 @@ body.in-builder #topBuilderBtn {
     <span class="brand-lockup"><span class="brand-name">PHYSICA</span><span class="brand-creator" title="创作者：旭 / Adrian">Created by <strong>旭 / Adrian</strong></span></span>
     <span class="brand-pill">2.1.2</span>
   </div>
-  <div class="topbar-actions">
+<nav class="tool-nav" aria-label="实验导航"><button onclick="location.hash='catalog'">实验库</button><button onclick="location.hash='compound'">三维复合场</button><button onclick="location.hash='training'">专项训练</button></nav><div class="topbar-actions">
     <div class="topbar-cluster">
       <button id="themeToggle" class="ghost" title="切换 Obsidian / Porcelain / Presentation 主题 (T)">Obsidian</button>
       <span class="topbar-sep" aria-hidden="true"></span>
@@ -2398,7 +2439,7 @@ body.in-builder #topBuilderBtn {
           <span>·</span>
           <span>SCIENTIFIC PRECISION</span>
         </div>
-        <h1 class="hero-title" data-i18n="heroTitle">探索物理的另一种方式。</h1>
+        <h1 class="hero-title" data-i18n="heroTitle">探索物理的<br><span>另一种方式。</span></h1>
         <p class="hero-subtitle" data-i18n="heroSub">
           从一个简单实验，到属于你的物理世界。所有轨迹与临界点均由实时数值积分器直接求解。
         </p>
@@ -2424,11 +2465,11 @@ body.in-builder #topBuilderBtn {
             <option value="mirror">会聚磁镜近似</option>
           </select>
           <button id="heroSimToggle">暂停</button>
-          <button id="heroSimReset">重置</button>
+          <button id="heroSimReset">重置</button><button type="button" id="fluxToggle" aria-pressed="false" aria-label="切换背景纹理">纹理</button>
         </div>
       </div>
       <div class="hero-canvas-wrap">
-        <canvas id="heroSimCanvas"></canvas>
+        <canvas id="fluxArt" aria-hidden="true"></canvas><canvas id="heroSimCanvas" aria-label="带电粒子实时运动轨迹"></canvas>
       </div>
       <div class="hero-sim-telemetry" id="heroSimTelemetry">
         <span>t = <b id="heroT">0.00</b> s</span>
@@ -2442,9 +2483,7 @@ body.in-builder #topBuilderBtn {
   <!-- Three Primary Entry Cards (Explore / Build / Research) -->
   <section class="entry-grid-3" aria-label="三大工作模式入口">
     <button class="entry-card-v2" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
-      <div class="entry-card-icon">
-        <svg viewBox="0 0 36 24" width="32" height="22" fill="none"><path d="M3 20C10 4 24 4 33 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </div>
+      <div class="entry-card-icon"><canvas aria-hidden="true" width="360" height="226"></canvas></div>
       <span class="entry-btn-title">实验探索</span>
       <div class="entry-card-foot">
         <span class="entry-btn-desc">选择实验，立即开始</span>
@@ -2452,19 +2491,15 @@ body.in-builder #topBuilderBtn {
       </div>
     </button>
     <button class="entry-card-v2" onclick="typeof openBuilder==='function'&&openBuilder('builder')">
-      <div class="entry-card-icon">
-        <svg viewBox="0 0 36 24" width="32" height="22" fill="none"><path d="M4 20H30L4 5V20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="13" y="8" width="6" height="6" transform="rotate(28 16 11)" stroke="currentColor" stroke-width="1.6"/></svg>
-      </div>
+      <div class="entry-card-icon"><canvas aria-hidden="true" width="360" height="226"></canvas></div>
       <span class="entry-btn-title">自由建模</span>
       <div class="entry-card-foot">
         <span class="entry-btn-desc">拖入物体，构建世界</span>
         <span style="color:var(--text-muted)">→</span>
       </div>
     </button>
-    <button class="entry-card-v2" onclick="typeof openBuilder==='function'&&openBuilder('research')">
-      <div class="entry-card-icon">
-        <svg viewBox="0 0 36 24" width="32" height="22" fill="none"><path d="M3 16C7 6 12 6 16 14C20 22 25 18 33 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </div>
+    <button class="entry-card-v2" onclick="location.hash='critical'">
+      <div class="entry-card-icon"><canvas aria-hidden="true" width="360" height="226"></canvas></div>
       <span class="entry-btn-title">高级研究</span>
       <div class="entry-card-foot">
         <span class="entry-btn-desc">数学分析与临界求解</span>
@@ -10635,8 +10670,7 @@ initCompound();route();requestAnimationFrame(customLoop);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Clean Graphite background
-    ctx.fillStyle = '#0A0B0D';
-    ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h);
 
     const { yaw, pitch, trail, r, v, cfg, t, e0 } = heroState;
     const proj = (pt) => projectHero(pt, w, h, yaw, pitch);
@@ -11406,7 +11440,7 @@ initCompound();route();requestAnimationFrame(customLoop);
       const hs = document.querySelector('[data-i18n="heroSub"]');
       const be = document.getElementById('heroStartExplore');
       const bb = document.getElementById('heroCreateModel');
-      if (ht) ht.textContent = d.heroTitle;
+      if (ht) ht.innerHTML = curLang === 'zh' ? '探索物理的<br><span>另一种方式。</span>' : 'A new way to<br><span>explore physics.</span>';
       if (hs) hs.textContent = d.heroSub;
       if (be) be.textContent = d.explore;
       if (bb) bb.textContent = d.build;
@@ -11484,5 +11518,5 @@ initCompound();route();requestAnimationFrame(customLoop);
   })();
 
 </script>
-</body>
+<script>(()=>{const art=document.getElementById('fluxArt'),toggle=document.getElementById('fluxToggle');if(!art||!toggle)return;const ctx=art.getContext('2d');let visible=true,frame=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function draw(t){if(!visible||document.hidden)return;const w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);if(art.width!==Math.round(w*d)||art.height!==Math.round(h*d)){art.width=Math.round(w*d);art.height=Math.round(h*d)}ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);for(let j=0;j<22;j++){ctx.beginPath();for(let i=0;i<=100;i++){const u=i/100,x=u*w,y=h*(.28+j*.023+.13*Math.sin(u*6+j*.12+t*.0003)*Math.sin(u*Math.PI));i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='hsla('+(190+j*3)+',85%,65%,.24)';ctx.stroke()}}function tick(t){draw(t);if(!reduced&&visible)frame=requestAnimationFrame(tick)}toggle.onclick=()=>{visible=!visible;art.style.display=visible?'':'none';toggle.setAttribute('aria-pressed',String(!visible));cancelAnimationFrame(frame);if(visible)tick(0)};tick(0);document.querySelectorAll('.entry-card-icon canvas').forEach((c,k)=>{const g=c.getContext('2d');for(let j=0;j<15;j++){g.beginPath();for(let i=0;i<=100;i++){const u=i/100,a=u*Math.PI*2,x=k===1?180+110*Math.cos(a)*(.35+j*.04):30+300*u,y=k===1?113+65*Math.sin(a+j*.13):113+55*Math.sin(a*(k+1)+j*.15)*Math.sin(u*Math.PI);i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='hsla('+(190+k*35+j*2)+',85%,65%,.45)';g.stroke()}});})();</script><script>(()=>{const wrap=document.querySelector('.hero-canvas-wrap'),art=document.getElementById('fluxArt');if(!wrap||!art)return;const tools=document.createElement('div');tools.className='orbital-view-tools';const full=document.createElement('button');full.type='button';full.textContent='⛶ 全屏';full.setAttribute('aria-label','全屏查看仿真');full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(wrap.requestFullscreen)await wrap.requestFullscreen();else{wrap.scrollIntoView({behavior:'smooth',block:'center'});}}catch(e){console.warn('Fullscreen unavailable',e)}};tools.append(full);wrap.append(tools);const brand=document.querySelector('.brand');if(brand){brand.setAttribute('role','button');brand.tabIndex=0;brand.setAttribute('aria-label','PHYSICA 首页');const go=()=>{if(location.hash!=='#home')location.hash='home';else window.scrollTo({top:0,behavior:'smooth'});};brand.addEventListener('click',go);brand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}})();</script></body>
 </html>
