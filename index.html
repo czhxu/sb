@@ -2366,6 +2366,26 @@ body.in-builder #topBuilderBtn {
 .hero-canvas-wrap:fullscreen{width:100%;height:100%;background:#0b1429}
 @media(max-width:900px){.hero-station{grid-template-columns:minmax(0,1fr)!important}.hero-left{gap:20px}.hero-canvas-wrap{min-height:300px}.tool-nav{display:none}}
 @media(max-width:480px){.hero-sim-telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-eyebrow{flex-wrap:wrap}.hero-station{padding:14px!important}.entry-card-v2{padding:12px!important}}
+</style><style id="orbital-workbench">
+/* Orbital III — workbench refinement, no solver changes */
+.panel,.cf-controls,.training-card{border-radius:14px;padding:14px;box-shadow:0 3px 14px #0000000b}
+.panel-head{padding-bottom:9px;border-bottom:1px solid var(--border-subtle);margin-bottom:12px}
+.panel-title{font-size:14px;letter-spacing:.015em}
+.viewport,.cf-viewport{border-radius:12px;border-color:var(--border-default);box-shadow:inset 0 0 0 1px #80caff12}
+.ide-toolbar{padding:10px 14px;gap:10px}
+.ide-toolbar-group{gap:6px}
+.ide-toolbar-group button,.ide-toolbar-group select,.view-tools button{min-height:30px;border-radius:7px}
+.ide-pane{padding:12px;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.ide-resizer:hover{background:var(--accent-primary)}
+.metric-item,.m,.metric{border-radius:9px;padding:9px;font-variant-numeric:tabular-nums}
+.scene-tag{color:#d7e6f7;background:#101a2be8;border-radius:6px}
+.builder-edit-tools{background:#101a2bea;color:#e5edf9;border-radius:9px}
+.builder-edit-tools button{min-height:30px}
+input[type=range]{min-height:24px;max-width:100%}
+input[type=number],select{font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-offset:3px}
+@media(pointer:coarse){.view-tools button,.ide-toolbar-group button,.hero-sim-controls button,.hero-sim-controls select{min-height:36px}.ide-resizer{touch-action:none}}
+@media(max-width:600px){.panel,.cf-controls,.training-card{padding:10px}.metrics-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.ide-toolbar{padding:8px}.cf-controls{max-height:none}}
 </style></head>
 <body>
 
