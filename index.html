@@ -3435,7 +3435,9 @@ function cagePrepare(p,seed=null){
     if(hitT<=flight)tangent={t:t+hitT,r:cageArc(r,v,w,hitT).r};
    }
   }else if(reg===0){
-   const exit=-2*dot(r,v)/(p.v*p.v);
+   const vv=dot(v,v),rv=dot(r,v),gap=(R1-norm(r))*(R1+norm(r));
+   const root=Math.sqrt(Math.max(0,rv*rv+vv*gap));
+   const exit=rv>0?gap/(root+rv||1):(root-rv)/vv;
    if(exit>0&&exit<flight){flight=exit;next=1;}
   }else{
    // Preserve the escape event as a physical endpoint; playback may be slowed.
